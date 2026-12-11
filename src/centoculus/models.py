@@ -626,6 +626,37 @@ class Me(TypedDict, total=False):
     permissions: MePermissions
 
 
+class IncidentDetailMuted(TypedDict, total=False):
+    """Muted by the customer (#124): since when, until when (null: until it is resolved) and by whom; null when it is not."""
+
+    at: Optional[str]
+    until: Optional[str]
+    by: Optional[str]
+
+
+class IncidentDetailFix(TypedDict, total=False):
+    """The fix that worked on it, for the course "detected → quick fix started → fixed"."""
+
+    id: str
+    public_number: str
+    kind: str
+    status: str
+    outcome: str
+    started_at: str
+    completed_at: str
+    result: str
+    minutes: str
+    covers: str
+
+
+class IncidentDetailFailureChangesItem(TypedDict, total=False):
+    """IncidentDetailFailureChangesItem"""
+
+    at: str
+    cause: str
+    text: Optional[str]
+
+
 class IncidentDetailTimelineItem(TypedDict, total=False):
     """IncidentDetailTimelineItem"""
 
@@ -637,6 +668,32 @@ class IncidentDetailTimelineItem(TypedDict, total=False):
 class IncidentDetail(TypedDict, total=False):
     """IncidentDetail"""
 
+    id: int
+    monitor_id: Optional[str]
+    monitor_name: Optional[str]
+    server_id: Optional[str]
+    subject_type: Literal["server", "monitor"]
+    problem: Optional[str]
+    started_at: str
+    resolved_at: Optional[str]
+    duration_seconds: Optional[int]
+    severity: str
+    cause: Optional[str]
+    summary: str
+    advice: Optional[str]
+    alert_number: Optional[int]
+    alert_more: str
+    notice: bool
+    outage: bool
+    alert_label: Optional[str]
+    alert_link: Optional[str]
+    affected_locations: List[str]
+    ip_family: Optional[str]
+    muted: Optional[IncidentDetailMuted]
+    fix: Optional[IncidentDetailFix]
+    failure_reason: Optional[str]
+    failure_changes: List[IncidentDetailFailureChangesItem]
+    turned_away: bool
     monitor_target: Optional[str]
     explanation: str
     can_mute: bool

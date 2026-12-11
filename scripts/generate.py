@@ -24,7 +24,7 @@ TARGET = ROOT / "src" / "centoculus" / "models.py"
 INLINE = [
     ("Location", "v1.locations.index", ["data", "items"]),
     ("Me", "v1.me", ["data"]),
-    ("IncidentDetail", "v1.incidents.show", ["data"]),
+    ("IncidentDetail", "v1.incidents.show", ["data"]),  # merged with IncidentResource below
     ("ServerCreate", "v1.servers.store", None),
     ("MonitorUpdate", "v1.monitors.update", None),
 ]
@@ -135,6 +135,8 @@ def main() -> None:
             schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
             for step in path:
                 schema = schema.get("properties", {}).get(step, schema) if step != "items" else schema.get("items", {})
+        if name == "IncidentDetail":
+            schema = {**schema, "properties": {**document["components"]["schemas"]["IncidentResource"].get("properties", {}), **schema.get("properties", {})}}
         if "$ref" in schema:
             writer.aliases.append(f"{name} = {schema['$ref'].rsplit('/', 1)[-1]}")
         else:
