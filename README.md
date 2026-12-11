@@ -2,7 +2,7 @@
 
 Official client for the [Centoculus](https://centoculus.com) monitoring API: monitors, servers,
 status pages, incidents, notification channels and deploy markers. Built on `httpx`, typed
-(`TypedDict` models generated from the OpenAPI document), Python 3.9+.
+(`TypedDict` models generated from the OpenAPI document), Python 3.10+.
 
 ```sh
 pip install centoculus
