@@ -10,7 +10,7 @@ pip install centoculus
 
 ## Quick start
 
-Create an API token in the app under **Settings → API tokens** with the scopes you need
+Create an API token in the app under **My account → API tokens** with the scopes you need
 (for example `deployments:write` for a CI pipeline).
 
 ```python
